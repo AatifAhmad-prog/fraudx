@@ -199,7 +199,7 @@
     @media (prefers-reduced-motion: reduce){
       *,*::before,*::after{animation:none !important; transition:none !important; scroll-behavior:auto !important}
     }
-  
+
 /* Motion is confined to the light field; the portrait stays still. */
 .portrait-wrap {isolation:isolate;transform:none!important}
 .portrait-wrap::after {z-index:1}
@@ -232,3 +232,214 @@
 
 /* Keep the FraudX wordmark together at every screen size. */
 .brand-wordmark{white-space:nowrap;flex-shrink:0}
+
+/* Simplified Gemini analysis card */
+.ai-review-simple {
+  border: 1px solid rgba(139, 92, 246, .35);
+  padding: 20px;
+}
+
+.ai-review-simple > strong {
+  color: #b69aff;
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+
+.ai-risk {
+  font-size: 24px;
+  font-weight: 800;
+  color: #fbbf24;
+  margin: 14px 0;
+}
+
+.ai-risk-high {
+  color: #ff6868;
+}
+
+.ai-review-section {
+  background: rgba(255, 255, 255, .035);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 10px 0;
+}
+
+.ai-review-section p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 6px 0 0;
+}
+
+.ai-review-simple small {
+  display: block;
+  color: #92929e;
+  font-size: 11px;
+  margin-top: 15px;
+}
+
+
+/* Optional Gemini smart analysis */
+.smart-ai-panel {
+  background: rgba(139, 92, 246, .045);
+  border: 1px solid rgba(139, 92, 246, .2);
+  border-radius: 14px;
+  padding: 15px;
+  margin: 16px 0;
+}
+
+.ai-consent-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ai-consent-label input {
+  width: 18px;
+  height: 18px;
+  accent-color: #8b5cf6;
+  cursor: pointer;
+}
+
+.smart-ai-panel .hint {
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+#aiStatus {
+  color: #b69aff;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#analyzeBtn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+
+/* Private scan history */
+.history-dialog {
+  width: min(700px, calc(100% - 32px));
+  max-height: 85dvh;
+}
+
+.history-stats {
+  background: rgba(139, 92, 246, .08);
+  border: 1px solid rgba(139, 92, 246, .25);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 15px 0;
+  color: #b69aff;
+}
+
+.history-list {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.history-list p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.history-list small {
+  display: block;
+  color: #92929e;
+  margin: 10px 0;
+}
+
+.history-list button {
+  font-size: 12px;
+  padding: 8px 14px;
+}
+
+
+/* FraudX AI assistant */
+.fraudx-assistant-launch {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 50;
+  border: 1px solid #9570ff;
+  background: linear-gradient(135deg, #354fff, #8138ef);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 40px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 30px #6739ef44;
+}
+
+.fraudx-assistant-dialog {
+  width: min(620px, calc(100% - 24px));
+}
+
+.assistant-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.assistant-messages {
+  min-height: 180px;
+  max-height: 38dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 0;
+}
+
+.assistant-message {
+  max-width: 92%;
+  padding: 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.assistant-message.bot {
+  background: #211b2d;
+  border: 1px solid #413254;
+  align-self: flex-start;
+}
+
+.assistant-message.user {
+  background: #443075;
+  align-self: flex-end;
+}
+
+.assistant-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.assistant-form textarea {
+  min-height: 90px;
+  font-size: 14px;
+}
+
+.assistant-form .primary:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+@media(max-width: 600px) {
+  .fraudx-assistant-launch {
+    right: 14px;
+    bottom: 14px;
+    padding: 12px 16px;
+  }
+}

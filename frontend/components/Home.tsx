@@ -107,10 +107,23 @@ export default function Home() {
 <p className={"panel-copy"}>Choose a threat type and paste suspicious content or load an example. Local checks look for warning patterns without visiting links. An optional server-side AI review can be configured separately.</p>
 <div className={"tab-row"} id={"tabs"}></div>
 <div className={"upload"} id={"uploadBox"} hidden><label className={"field-label"} htmlFor={"screenshotInput"}>Attach screenshot (PNG, JPEG or WebP, up to 8 MB)</label><input type={"file"} id={"screenshotInput"} accept={"image/png,image/jpeg,image/webp"} /><img id={"scanImage"} hidden alt={"Selected screenshot"} /><p className={"hint"} id={"ocrHint"}>Image stays on your device. Paste or type its visible text below for local analysis.</p><button type={"button"} className={"secondary"} id={"ocrButton"} hidden>Extract text locally</button></div><label className={"field-label"} htmlFor={"inputBox"}>Content to inspect</label><textarea className={"textarea"} id={"inputBox"} maxLength={12000} aria-label={"Suspicious content"} placeholder={"Paste suspicious content here (remove private details)\u2026"}></textarea>
+<div id={"aiPanel"} className={"smart-ai-panel"} hidden>
+  <label className={"ai-consent-label"} htmlFor={"aiConsent"}>
+    <input type={"checkbox"} id={"aiConsent"} />
+    <span>Include Gemini AI analysis</span>
+  </label>
+  <p className={"hint"}>
+    AI analysis sends text to Google Gemini. Remove private information. Use synthetic examples only on the free tier.
+  </p>
+  <p id={"aiStatus"} role={"status"} aria-live={"polite"}></p>
+  <button className={"secondary"} id={"aiBtn"} type={"button"} hidden>
+    Retry AI review
+  </button>
+</div>
 <div className={"action-row"}>
 <button className={"primary"} id={"analyzeBtn"} type={"button"}>Analyse content</button>
 <button className={"secondary"} id={"loadDemoBtn"} type={"button"}>Use example</button>
-<button className={"secondary"} id={"clearBtn"} type={"button"}>Clear</button></div><p id={"scanStatus"} role={"status"} aria-live={"polite"}></p><p className={"hint"}>Never paste passwords, OTPs, PINs or card numbers. This is a warning indicator, not proof of safety or fraud.</p><div id={"aiPanel"} hidden><button className={"secondary"} id={"aiBtn"} type={"button"}>Request Gemini AI review</button><p className={"hint"}>This sends text to Google Gemini. Automatic redaction is incomplete. Use synthetic examples only on the free tier; remove personal and financial details before requesting review.</p><p id={"aiStatus"} role={"status"}></p></div>
+<button className={"secondary"} id={"clearBtn"} type={"button"}>Clear</button></div><p id={"scanStatus"} role={"status"} aria-live={"polite"}></p><p className={"hint"}>Never paste passwords, OTPs, PINs or card numbers. This is a warning indicator, not proof of safety or fraud.</p>
 </div>
 <aside className={"panel result-card"}>
 <div className={"risk-meter"}>
@@ -150,7 +163,20 @@ export default function Home() {
 </div>
 </div>
 </section>
-<section className={"section reveal"} id={"guide"}><div className={"panel"}><div className={"eyebrow"}>01 / Safety guide</div><h2 className={"section-title"} style={{"marginTop": "18px"}}>Three steps before you trust.</h2><div className={"detail-grid"}><article className={"detail-card"}><span className={"step-num"}>01</span><h3>Stop and inspect</h3><p>Don't click a link, transfer money or share credentials under pressure. Take a screenshot if safe.</p></article><article className={"detail-card"}><span className={"step-num"}>02</span><h3>Check the signals</h3><p>Use X-Scan to identify suspicious language, visible URL structures and payment instructions.</p></article><article className={"detail-card"}><span className={"step-num"}>03</span><h3>Verify the source</h3><p>Contact the bank, employer or organisation using a number or website you find independently.</p></article></div></div></section><section className={"section reveal"} id={"report"}><div className={"panel report-panel"}><div><div className={"eyebrow"}>02 / Emergency support · India</div><h2 className={"section-title"} style={{"marginTop": "18px"}}>Already lost money?</h2><p className={"panel-copy"}>Contact your bank or payment provider immediately. Report financial cyber fraud to 1930 and preserve transaction IDs, messages and screenshots. FraudX does not file a complaint on your behalf.</p></div><div className={"action-row"}><a className={"primary"} href={"tel:1930"}>Call 1930 ↗</a><a className={"secondary"} href={"https://cybercrime.gov.in/"} target={"_blank"} rel={"noopener noreferrer"}>Official reporting portal ↗</a></div></div></section><section className={"section reveal"} id={"faq"}><div className={"panel"}><div className={"eyebrow"}>03 / Questions</div><h2 className={"section-title"} style={{"marginTop": "18px"}}>Know the limits.</h2><details className={"faq-item"}><summary>Does a low warning index mean a message is safe?</summary><p>No. Local checks detect only supported patterns. Verify the sender independently even if no strong indicators appear.</p></details><details className={"faq-item"}><summary>Does FraudX open suspicious links?</summary><p>No. The local URL scanner inspects the visible string and does not contact the destination.</p></details><details className={"faq-item"}><summary>Are screenshots or messages saved?</summary><p>Local checks and screenshot previews stay in the browser session. An optional AI review sends redacted text only when explicitly requested.</p></details><details className={"faq-item"}><summary>Can FraudX recover stolen money?</summary><p>No. Contact your payment provider and the official reporting service promptly.</p></details></div></section><footer className={"footer"}><span>FRAUDX / Digital safety for everyone</span><a href={"#hero"}>Back to top ↑</a><a href={"#faq"}>Privacy &amp; limitations</a></footer></div>
+<section className={"section reveal"} id={"guide"}><div className={"panel"}><div className={"eyebrow"}>01 / Safety guide</div><h2 className={"section-title"} style={{"marginTop": "18px"}}>Three steps before you trust.</h2><div className={"detail-grid"}><article className={"detail-card"}><span className={"step-num"}>01</span><h3>Stop and inspect</h3><p>Don't click a link, transfer money or share credentials under pressure. Take a screenshot if safe.</p></article><article className={"detail-card"}><span className={"step-num"}>02</span><h3>Check the signals</h3><p>Use X-Scan to identify suspicious language, visible URL structures and payment instructions.</p></article><article className={"detail-card"}><span className={"step-num"}>03</span><h3>Verify the source</h3><p>Contact the bank, employer or organisation using a number or website you find independently.</p></article></div></div></section><section className={"section reveal"} id={"report"}><div className={"panel report-panel"}><div><div className={"eyebrow"}>02 / Emergency support · India</div><h2 className={"section-title"} style={{"marginTop": "18px"}}>Already lost money?</h2><p className={"panel-copy"}>Contact your bank or payment provider immediately. Report financial cyber fraud to 1930 and preserve transaction IDs, messages and screenshots. FraudX does not file a complaint on your behalf.</p></div><div id={"aiPanel"} className={"smart-ai-panel"} hidden>
+  <label className={"ai-consent-label"} htmlFor={"aiConsent"}>
+    <input type={"checkbox"} id={"aiConsent"} />
+    <span>Include Gemini AI analysis</span>
+  </label>
+  <p className={"hint"}>
+    AI analysis sends text to Google Gemini. Remove private information. Use synthetic examples only on the free tier.
+  </p>
+  <p id={"aiStatus"} role={"status"} aria-live={"polite"}></p>
+  <button className={"secondary"} id={"aiBtn"} type={"button"} hidden>
+    Retry AI review
+  </button>
+</div>
+<div className={"action-row"}><a className={"primary"} href={"tel:1930"}>Call 1930 ↗</a><a className={"secondary"} href={"https://cybercrime.gov.in/"} target={"_blank"} rel={"noopener noreferrer"}>Official reporting portal ↗</a></div></div></section><section className={"section reveal"} id={"faq"}><div className={"panel"}><div className={"eyebrow"}>03 / Questions</div><h2 className={"section-title"} style={{"marginTop": "18px"}}>Know the limits.</h2><details className={"faq-item"}><summary>Does a low warning index mean a message is safe?</summary><p>No. Local checks detect only supported patterns. Verify the sender independently even if no strong indicators appear.</p></details><details className={"faq-item"}><summary>Does FraudX open suspicious links?</summary><p>No. The local URL scanner inspects the visible string and does not contact the destination.</p></details><details className={"faq-item"}><summary>Are screenshots or messages saved?</summary><p>Local checks and screenshot previews stay in the browser session. An optional AI review sends redacted text only when explicitly requested.</p></details><details className={"faq-item"}><summary>Can FraudX recover stolen money?</summary><p>No. Contact your payment provider and the official reporting service promptly.</p></details></div></section><footer className={"footer"}><span>FRAUDX / Digital safety for everyone</span><a href={"#hero"}>Back to top ↑</a><a href={"#faq"}>Privacy &amp; limitations</a></footer></div>
 </div>
 
 
