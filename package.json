@@ -1,0 +1,11 @@
+{
+  "name": "fraudx",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "typecheck": "npm --prefix frontend run typecheck",
+    "test": "node --experimental-strip-types --test tests/scanner.test.mjs",
+    "start": "npm --prefix frontend run start"
+  }
+}

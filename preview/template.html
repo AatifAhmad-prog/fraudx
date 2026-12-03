@@ -1,0 +1,154 @@
+<a class="skip-link" href="#scanner">Skip to scanner</a>
+<div class="cursor-orb" id="cursorOrb"></div>
+<div class="page">
+<div class="topbar shell">
+<div class="brand"><div class="brand-badge" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 5H15L34 35H25Z M25 5H34L15 35H6Z" fill="white"/></svg></div><div>Fraud<br/>X</div></div>
+<nav class="navlinks">
+<a href="#hero">Home</a>
+<a href="#signals">Signals</a>
+<a href="#scanner">X-Scan</a>
+<a href="#about">Why FraudX</a>
+<a href="#report">Get help</a></nav>
+<div class="header-actions"><button class="login-btn" id="loginOpen" type="button">Log in <span aria-hidden="true">↗</span></button><button aria-controls="menuOverlay" aria-expanded="false" aria-label="Open menu" class="menu-btn" id="menuOpen" type="button"><span></span></button></div>
+</div>
+<div class="shell frame" id="hero">
+<section class="hero">
+<div class="hero-left">
+<div class="eyebrow reveal">Digital fraud defence</div>
+<h1 class="headline reveal">
+            Catch scams before they <span class="accent">catch people.</span>
+</h1>
+<p class="subcopy reveal">FraudX helps you inspect suspicious messages, UPI requests, phishing links, fake job offers and scam call transcripts before you act.</p>
+<div class="hero-actions reveal">
+<a class="primary" href="#scanner">Launch X-Scan <span>↗</span></a>
+<button aria-pressed="false" class="secondary" id="playMotion" type="button">Pause motion</button>
+</div>
+<div class="stats reveal">
+<div class="stat"><div class="stat-value">6</div><div class="stat-label">analysis modes including screenshot text, calls, jobs, links and payments.</div></div>
+<div class="stat"><div class="stat-value">Local</div><div class="stat-label">Rule-based checks run on your device without uploading text.</div></div>
+<div class="stat"><div class="stat-value">Explain</div><div class="stat-label">See the warning signs and practical steps before you decide.</div></div>
+</div>
+<div class="mini-rail"><div class="scroll-dot">↓</div><span>Scroll to experience protection</span></div>
+</div>
+<div aria-label="Cinematic signal visualization" class="hero-right">
+<div class="portrait-wrap" id="tiltCard">
+<img alt="A stationary portrait of a person checking a smartphone" class="portrait" src="/portrait.webp"/><canvas aria-hidden="true" class="signal-canvas" id="signalCanvas"></canvas>
+
+
+
+<div class="glass-card">
+<div>
+<div class="risk">Illustrated threat</div>
+<strong>Suspicious UPI collect request</strong>
+</div>
+<div class="glass-badge">Example signal</div>
+</div>
+</div>
+</div>
+</section>
+<div class="ticker">
+<div class="ticker-track">
+<span>Fake UPI requests</span><span>WhatsApp scams</span><span>Phishing links</span><span>Fake job offers</span><span>Fraudulent calls</span><span>Safety-first analysis</span>
+<span>Fake UPI requests</span><span>WhatsApp scams</span><span>Phishing links</span><span>Fake job offers</span><span>Fraudulent calls</span><span>Safety-first analysis</span>
+</div>
+</div>
+<section class="section reveal" id="signals">
+<div class="stack-grid">
+<article class="stack-card">
+<div class="tag">The tech / interactive</div>
+<div class="stack-title" style="margin-top:80px;">Threat <span class="grad">signals</span> in motion</div>
+<div class="stack-footer">
+<div class="pill-row"><div class="pill">Wave overlays</div><div class="pill">Realtime cues</div><div class="pill">Cursor depth</div></div>
+<a aria-label="Open scanner" class="arrow" href="#scanner">↗</a>
+</div>
+</article>
+<article class="center-card">
+<div class="orbital"></div>
+<div class="beam-vertical"></div>
+<div class="fx-stage" id="fxStage" aria-label="Animated illustration of fraud detection"><div class="fx-orbit orbit-one"></div><div class="fx-orbit orbit-two"></div><div class="fx-orbit orbit-three"></div><div class="core-sphere"></div><div class="fx-symbol" aria-hidden="true"><span>✳</span><span>⌁</span><span>✓</span></div></div><div class="fx-caption"><div class="fx-steps" aria-hidden="true"><i></i><i></i><i></i></div><div id="fxTitle">01 / Intercept the signal</div><p id="fxDescription">Suspicious content enters the analysis flow.</p></div>
+<div style="position:absolute; top:20px; left:22px; font-family:Arial Black, Inter, sans-serif; line-height:.87; font-size:3.3rem; text-transform:uppercase">F<br/>X</div>
+<div style="position:absolute; bottom:18px; right:18px; width:18px; height:18px; background:linear-gradient(135deg,var(--blue),var(--pink)); clip-path:polygon(0 0,100% 50%,0 100%);"></div>
+</article>
+<article class="stack-card">
+<div class="tag">The experiments</div>
+<div class="stack-title" style="margin-top:80px;">Human-<span class="grad">friendly</span> defence</div>
+<div class="stack-footer">
+<div class="pill-row"><div class="pill">Clear reasons</div><div class="pill">Safe actions</div><div class="pill">No jargon</div></div>
+<a aria-label="Read safety guide" class="arrow" href="#guide">↗</a>
+</div>
+</article>
+</div>
+</section>
+<section class="scanner-section reveal" id="scanner">
+<div class="panel">
+<div class="eyebrow">X-Scan / digital safety lab</div>
+<h2 style="margin-top:18px">A scanner that explains why something feels wrong.</h2>
+<p class="panel-copy">Choose a threat type and paste suspicious content or load an example. Local checks look for warning patterns without visiting links. An optional server-side AI review can be configured separately.</p>
+<div class="tab-row" id="tabs"></div>
+<div class="upload" hidden="" id="uploadBox"><label class="field-label" for="screenshotInput">Attach screenshot (PNG, JPEG or WebP, up to 8 MB)</label><input accept="image/png,image/jpeg,image/webp" id="screenshotInput" type="file"/><img alt="Selected screenshot" hidden="" id="scanImage"/><p class="hint" id="ocrHint">Image stays on your device. Paste or type its visible text below for local analysis.</p><button class="secondary" hidden="" id="ocrButton" type="button">Extract text locally</button></div><label class="field-label" for="inputBox">Content to inspect</label><textarea aria-label="Suspicious content" class="textarea" id="inputBox" maxlength="12000" placeholder="Paste suspicious content here (remove private details)…"></textarea>
+<div class="action-row">
+<button class="primary" id="analyzeBtn" type="button">Analyse content</button>
+<button class="secondary" id="loadDemoBtn" type="button">Use example</button>
+<button class="secondary" id="clearBtn" type="button">Clear</button></div><p aria-live="polite" id="scanStatus" role="status"></p><p class="hint">Never paste passwords, OTPs, PINs or card numbers. This is a warning indicator, not proof of safety or fraud.</p><div hidden="" id="aiPanel"><button class="secondary" id="aiBtn" type="button">Request optional AI review</button><p class="hint">The redacted text will be sent to the configured AI provider. Review its privacy policy before proceeding.</p><p id="aiStatus" role="status"></p></div>
+</div>
+<aside class="panel result-card">
+<div class="risk-meter">
+<div class="eyebrow">Warning index · not probability</div>
+<div class="meter-ring">
+<svg aria-hidden="true" height="180" viewbox="0 0 120 120" width="180">
+<circle cx="60" cy="60" fill="none" r="52" stroke="rgba(255,255,255,.08)" stroke-width="8"></circle>
+<circle cx="60" cy="60" fill="none" id="meterProgress" r="52" stroke="url(#grad)" stroke-dasharray="326.7" stroke-dashoffset="326.7" stroke-linecap="round" stroke-width="8"></circle>
+<defs>
+<lineargradient id="grad" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#2358ff"></stop>
+<stop offset="55%" stop-color="#8d36ff"></stop>
+<stop offset="100%" stop-color="#ff4dd8"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div>
+<div class="score" id="scoreText">—</div>
+<div class="risk-label" id="riskText">Awaiting analysis</div>
+</div>
+</div>
+</div>
+<div aria-live="polite" class="evidence" id="evidenceList"></div>
+</aside>
+</section>
+<section class="section reveal" id="about" style="padding-top:4px;">
+<div class="panel about-layout" style="display:grid; grid-template-columns:1.1fr .9fr; gap:18px; align-items:start;">
+<div>
+<div class="eyebrow">The mission</div>
+<h2 style="margin-top:18px">Pause. Inspect. Make a safer decision.</h2>
+<p class="panel-copy">FraudX makes common fraud patterns easier to understand. Its local checks explain what triggered a warning and what to verify next. It is not a bank, law enforcement service or guarantee of safety.</p>
+</div>
+<div style="display:grid; gap:12px;">
+<div class="evidence-item"><strong>Private by default</strong>Local checks do not send or save your content.</div>
+<div class="evidence-item"><strong>Human-first evidence</strong>Review the warning indicators instead of relying on a single score.</div>
+<div class="evidence-item"><strong>Verify independently</strong>Use an official app or number you obtain yourself. Never follow a suspicious link.</div>
+</div>
+</div>
+</section>
+<section class="section reveal" id="guide"><div class="panel"><div class="eyebrow">01 / Safety guide</div><h2 class="section-title" style="margin-top:18px">Three steps before you trust.</h2><div class="detail-grid"><article class="detail-card"><span class="step-num">01</span><h3>Stop and inspect</h3><p>Don't click a link, transfer money or share credentials under pressure. Take a screenshot if safe.</p></article><article class="detail-card"><span class="step-num">02</span><h3>Check the signals</h3><p>Use X-Scan to identify suspicious language, visible URL structures and payment instructions.</p></article><article class="detail-card"><span class="step-num">03</span><h3>Verify the source</h3><p>Contact the bank, employer or organisation using a number or website you find independently.</p></article></div></div></section><section class="section reveal" id="report"><div class="panel report-panel"><div><div class="eyebrow">02 / Emergency support · India</div><h2 class="section-title" style="margin-top:18px">Already lost money?</h2><p class="panel-copy">Contact your bank or payment provider immediately. Report financial cyber fraud to 1930 and preserve transaction IDs, messages and screenshots. FraudX does not file a complaint on your behalf.</p></div><div class="action-row"><a class="primary" href="tel:1930">Call 1930 ↗</a><a class="secondary" href="https://cybercrime.gov.in/" rel="noopener noreferrer" target="_blank">Official reporting portal ↗</a></div></div></section><section class="section reveal" id="faq"><div class="panel"><div class="eyebrow">03 / Questions</div><h2 class="section-title" style="margin-top:18px">Know the limits.</h2><details class="faq-item"><summary>Does a low warning index mean a message is safe?</summary><p>No. Local checks detect only supported patterns. Verify the sender independently even if no strong indicators appear.</p></details><details class="faq-item"><summary>Does FraudX open suspicious links?</summary><p>No. The local URL scanner inspects the visible string and does not contact the destination.</p></details><details class="faq-item"><summary>Are screenshots or messages saved?</summary><p>Local checks and screenshot previews stay in the browser session. An optional AI review sends redacted text only when explicitly requested.</p></details><details class="faq-item"><summary>Can FraudX recover stolen money?</summary><p>No. Contact your payment provider and the official reporting service promptly.</p></details></div></section><footer class="footer"><span>FRAUDX / Digital safety for everyone</span><a href="#hero">Back to top ↑</a><a href="#faq">Privacy &amp; limitations</a></footer></div>
+</div>
+<div aria-hidden="true" aria-label="Site navigation" aria-modal="true" class="menu-overlay" id="menuOverlay" role="dialog">
+<div class="menu-left">
+<div class="brand"><div class="brand-badge" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 5H15L34 35H25Z M25 5H34L15 35H6Z" fill="white"/></svg></div><div>Fraud<br/>X</div></div>
+<div class="ghost-title">FRAUDX</div>
+</div>
+<div class="menu-right">
+<button aria-label="Close menu" class="circle-btn menu-close" id="menuClose" type="button">×</button>
+<div class="menu-list">
+<a class="menu-link" href="#hero">Home <small>01</small></a>
+<a class="menu-link" href="#signals">Signals <small>02</small></a>
+<a class="menu-link" href="#scanner">X-Scan <small>03</small></a>
+<a class="menu-link" href="#about">About <small>04</small></a>
+<a class="menu-link" href="#guide">Safety guide <small>05</small></a><a class="menu-link" href="#report">Get help <small>06</small></a></div>
+<button class="secondary menu-login" id="menuLogin" type="button">Log in / Create account ↗</button><div class="menu-thumb"><img alt="FraudX portrait preview" src="/portrait.webp"/></div>
+<div class="menu-foot">
+<div class="socials"><span>Privacy first</span><span>Digital safety</span></div>
+<div class="little-figure"></div>
+</div>
+</div>
+</div>
+<dialog id="authDialog" class="auth-dialog" aria-labelledby="authTitle"><div class="auth-head"><div class="brand"><div class="brand-badge" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 5H15L34 35H25Z M25 5H34L15 35H6Z" fill="white"/></svg></div>FraudX</div><button class="circle-btn" id="authClose" type="button" aria-label="Close account dialog">×</button></div><h2 id="authTitle">Welcome back.</h2><p class="hint" id="authHint">Sign in to your FraudX account. Guest scanning stays available.</p><form id="authForm"><label class="field-label" for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required maxlength="254"><label class="field-label" for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" required maxlength="128"><button class="primary" id="authSubmit" type="submit">Log in</button></form><button class="auth-switch" id="authSwitch" type="button">New to FraudX? Create account</button><button class="secondary" id="authLogout" type="button" hidden>Log out</button><p id="authStatus" role="status" aria-live="polite"></p></dialog>
