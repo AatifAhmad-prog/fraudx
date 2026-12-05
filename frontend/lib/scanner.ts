@@ -6,7 +6,7 @@ export const modes = [
   {id:'call',label:'Calls',icon:'◉',title:'Fraudulent calls',description:'Describe a suspicious call or paste a transcript for warning signs.',sample:'Police officer here. You are under digital arrest. Transfer money immediately and do not tell anyone.',placeholder:'Describe what the caller said…'},
 ] as const;
 export type Mode = typeof modes[number]['id'];
-export type Finding = {label:string;weight:number;detail:string};
+export type Finding = {label:string;weight:number;detail:string;excerpt?:string};
 const patterns: {re:RegExp;finding:Finding}[] = [
   {re:/\botp\b|one.time password|\bupi pin\b|\bpassword\b|\bcvv\b|\u0913\u091F\u0940\u092A\u0940|\u0913\u091F\u0940\u092A\u0940|\u092A\u093E\u0938\u0935\u0930\u094D\u0921|\u092F\u0942\u092A\u0940\u0906\u0908\s*\u092A\u093F\u0928/i,finding:{label:'Sensitive credentials mentioned',weight:35,detail:'Never share OTPs, PINs or passwords with someone who contacts you.'}},
   {re:/urgent|immediately|blocked|suspend|within \d+|today|last chance|\u0924\u0941\u0930\u0902\u0924|\u091C\u0932\u094D\u0926\u0940|\u092C\u0902\u0926\s*\u0939\u094B\s*\u091C\u093E|\u092C\u094D\u0932\u0949\u0915\s*\u0939\u094B|aaj\s+block|band\s+ho\s+jayega|turant|jaldi\s+karo/i,finding:{label:'Urgency or pressure',weight:20,detail:'Scammers often pressure you to act before verifying a request.'}},
@@ -17,7 +17,15 @@ const patterns: {re:RegExp;finding:Finding}[] = [
   {re:/kyc|verify your account|bank account|\u092C\u0948\u0902\u0915\s*\u0916\u093E\u0924\u093E|\u0915\u0947\u0935\u093E\u0908\u0938\u0940|\u0916\u093E\u0924\u093E\s*\u0938\u0924\u094D\u092F\u093E\u092A\u0928|bank\s+khata/i,finding:{label:'Account verification language',weight:12,detail:'Use the official bank app or independently obtained contact information.'}},
 ];
 export function analyse(mode:Mode,input:string){
-  const text=input.trim(); const findings=patterns.filter(p=>p.re.test(text)).map(p=>p.finding);
+  const text=input.trim(); const findings: Finding[]=patterns.flatMap(p=>{const match=text.match(p.re);return match?[{...p.finding,excerpt:match[0]}]:[];});
+  // A prize tied to a payment is a stronger signal than either phrase alone.
+  const payToRedeem = /\b(?:pay|send|transfer|deposit)\b[^.!?\n]{0,65}\b(?:to|before you can)\s+(?:claim|redeem|receive|collect|unlock)\b[^.!?\n]{0,35}\b(?:prize|winnings|reward|jackpot)\b/ig;
+  for (const match of text.matchAll(payToRedeem)) {
+    const prefix = text.slice(Math.max(0, match.index - 40), match.index);
+    if (/\b(?:never|not|don't|do not|no need to|without having to)\s*$/i.test(prefix)) continue;
+    findings.push({label:'Payment required to claim a prize',excerpt:match[0],weight:65,detail:'The sender asks for money before releasing a prize. Verify the offer independently before making any payment.'});
+    break;
+  }
   // Recognise related warning signs across sentences, not just adjacent words.
   const authority = /\b(?:police|cyber cell|cyber police|cbi|customs|law enforcement|court|government officer)\b/i.test(text);
   const claim = /\b(?:calling from|(?:i am|i'm|we are|we're)\s+(?:an?\s+)?(?:police|officer|from)|officer here|on behalf of|this is the)\b/i.test(text);

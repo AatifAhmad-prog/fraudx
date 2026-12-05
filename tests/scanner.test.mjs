@@ -33,3 +33,14 @@ test('shortener matches exact hostname only',()=>{
   assert.ok(analyse('link','https://bit.ly/example').findings.some(f=>f.label==='Shortened URL'));
   assert.ok(!analyse('link','https://bit.ly.example.org/about').findings.some(f=>f.label==='Shortened URL'));
 });
+
+test('advance payment to redeem a prize raises a high warning',()=>{
+  const result=analyse('message','Hello you are selected for a winner prize firstly you have to pay Rs50000 to redeem that prize.');
+  assert.equal(result.level,'High warning');
+  assert.ok(result.findings.some(f=>f.label==='Payment required to claim a prize'));
+});
+test('prize announcements and advice against paying do not trigger the advance-payment rule',()=>{
+  for(const text of ['You won a prize.','Never pay to claim your prize.']){
+    assert.equal(analyse('message',text).score,0);
+  }
+});
